@@ -8561,3 +8561,36 @@ body.md-skin {
     margin: 0;
   }
 }
+
+/* TinyMCE */
+.wrap {
+    position: relative;
+    padding: 44px;
+}
+
+.form-control {
+    margin-bottom: 10px;
+}
+
+.mce-tinymce {
+    position: static !important;
+}
+
+.mce-toolbar-grp {
+    position: absolute !important;
+    top: 0;
+}
+
+iframe,
+.mce-edit-area,
+.mce-container-body .mce-stack-layout {
+    border: 0 !important;
+}
+
+div.mce-fullscreen {
+    z-index: 1050;
+    top: 51px !important;
+    left: 231px !important;
+    right: 230px !important;
+    width: calc(100% - 231px) !important;
+}
