@@ -4,6 +4,7 @@ var postController = function (dataService) {
     var currentPost = 0;
 
     function loadPage(page) {
+        loading();
         currentPage = page;
         dataService.get('blogifier/api/posts/' + currentPage, loadList, fail);
         return false;
@@ -14,6 +15,8 @@ var postController = function (dataService) {
         var posts = data.blogPosts;
         if (posts.length < 1) {
             $("#admin-posts").append('<li class="list-group-item">Empty</li>');
+            $('#btnNewItem').show();
+            loaded();
             return false;
         }
         $.each(posts, function (index) {
@@ -33,6 +36,8 @@ var postController = function (dataService) {
         if (posts[0]) {
             loadPostView(posts[0].blogPostId);
         }
+        $('#btnNewItem').show();
+        loaded();
     }
 
     function loadPostView(postId) {
