@@ -81,7 +81,7 @@ namespace Blogifier.Core.Extensions
 			return result;
 		}
 
-        public static string Remove[REDACTED-kv_secret](this string str)
+        public static string Mask[REDACTED-kv_secret](this string str)
         {
             var idx = str.IndexOf("password=", StringComparison.OrdinalIgnoreCase);
 
