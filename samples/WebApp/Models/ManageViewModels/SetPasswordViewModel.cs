@@ -18,5 +18,7 @@ namespace WebApp.Models.ManageViewModels
         [Display(Name = "Confirm new password")]
         [Compare("New[REDACTED-kv_secret]", ErrorMessage = "The new password and confirmation password do not match.")]
         public string Confirm[REDACTED-kv_secret] { get; set; }
+
+        public string StatusMessage { get; set; }
     }
 }
