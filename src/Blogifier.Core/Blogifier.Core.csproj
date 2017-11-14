@@ -2,9 +2,10 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp2.0</TargetFramework>
+    <Product>Blogifier</Product>
     <AssemblyVersion>[REDACTED-public_ip]</AssemblyVersion>
     <FileVersion>[REDACTED-public_ip]</FileVersion>
-    <Version>[REDACTED-public_ip]</Version>
+    <Version>1.4.6-beta</Version>
     <Authors>blogifierdotnet</Authors>
     <Company>Blogifier</Company>
     <Description>Blogifier.Core will add full-featured, multi-user blog to your ASP.NET Core application. Along with administration panel to create, update and publish posts, upload files and images, expose RSS feed to subscribers and more.</Description>
