@@ -8,7 +8,7 @@
 
         public const string PostListSize = "PostListSize";
 
-        public const string SendGrid[REDACTED-kv_secret] = "SEND-GRID-API-KEY";
+        public const string SendGrid[REDACTED-kv_secret] = "SendGrid[REDACTED-kv_secret]";
         public const string SendGridNotConfigured = "SendGrid service is not configured";
     }
 }
