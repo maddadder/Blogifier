@@ -21,7 +21,9 @@
                 <li is-active-route asp-controller="Settings" asp-action="Profile">
                     <a asp-controller="Settings" asp-action="Profile">Profile</a>
                 </li>
-                <li><a href="~/account/changepassword">[REDACTED-kv_secret]</a></li>
+                <li is-active-route asp-controller="Settings" asp-action="Change[REDACTED-kv_secret]">
+                    <a asp-controller="Settings" asp-action="Change[REDACTED-kv_secret]">[REDACTED-kv_secret]</a>
+                </li>
                 @if (Model.Profile.IsAdmin)
                 {
                     <li is-active-route asp-controller="Settings" asp-action="Users">

@@ -273,55 +273,6 @@ namespace Blogifier.Controllers
             return View();
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Change[REDACTED-kv_secret]()
-        {
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null)
-            {
-                throw new ApplicationException($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
-            }
-
-            var has[REDACTED-kv_secret] = await _userManager.Has[REDACTED-kv_secret]Async(user);
-            if (!has[REDACTED-kv_secret])
-            {
-                return RedirectToAction(nameof(Login));
-            }
-
-            var profile = _db.Profiles.Single(p => p.IdentityName == User.Identity.Name);
-            var model = new Change[REDACTED-kv_secret]ViewModel { StatusMessage = StatusMessage, Profile = profile };
-            return View(model);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Change[REDACTED-kv_secret](Change[REDACTED-kv_secret]ViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-
-            var user = await _userManager.GetUserAsync(User);
-            if (user == null)
-            {
-                throw new ApplicationException($"Unable to load user with ID '{_userManager.GetUserId(User)}'.");
-            }
-
-            var change[REDACTED-kv_secret]Result = await _userManager.Change[REDACTED-kv_secret]Async(user, model.Old[REDACTED-kv_secret], model.New[REDACTED-kv_secret]);
-            if (!change[REDACTED-kv_secret]Result.Succeeded)
-            {
-                AddErrors(change[REDACTED-kv_secret]Result);
-                return View(model);
-            }
-
-            await _signInManager.SignInAsync(user, isPersistent: false);
-            _logger.LogInformation("User changed their password successfully.");
-            StatusMessage = "Your password has been changed.";
-
-            return RedirectToAction(nameof(Change[REDACTED-kv_secret]));
-        }
-
         #region Helpers
 
         private void AddErrors(IdentityResult result)
