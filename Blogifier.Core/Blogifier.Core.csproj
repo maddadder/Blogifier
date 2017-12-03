@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp2.0</TargetFramework>
-    <Product>Blogifier</Product>
+    <Product>Blogifier.Core</Product>
     <AssemblyVersion>[REDACTED-public_ip]</AssemblyVersion>
     <FileVersion>[REDACTED-public_ip]</FileVersion>
     <Version>[REDACTED-public_ip]</Version>
