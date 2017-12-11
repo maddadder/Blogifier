@@ -231,6 +231,37 @@ namespace Blogifier.Core.Data.Migrations
                     b.ToTable("Profiles");
                 });
 
+            modelBuilder.Entity("Blogifier.Core.Data.Domain.Subscriber", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<bool>("Active");
+
+                    b.Property<string>("Browser");
+
+                    b.Property<DateTime>("Created");
+
+                    b.Property<string>("Device");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(160);
+
+                    b.Property<string>("Ip");
+
+                    b.Property<DateTime>("LastUpdated");
+
+                    b.Property<string>("Os");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Subscribers");
+                });
+
             modelBuilder.Entity("Blogifier.Core.Data.Domain.Asset", b =>
                 {
                     b.HasOne("Blogifier.Core.Data.Domain.Profile")
