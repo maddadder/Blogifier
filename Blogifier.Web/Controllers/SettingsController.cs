@@ -295,7 +295,7 @@ namespace Blogifier.Controllers
                 Profile = profile,
                 RegisterModel = new RegisterViewModel()
             };
-            model.RegisterModel.SendGrid[REDACTED-kv_secret] = _db.CustomFields.GetValue(
+            model.RegisterModel.SendGrid[REDACTED-kv_secret] = await _db.CustomFields.GetValue(
                 CustomType.Application, profile.Id, Constants.SendGrid[REDACTED-kv_secret]);
 
             return model;
