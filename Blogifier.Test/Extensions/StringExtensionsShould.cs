@@ -22,8 +22,8 @@ namespace Blogifier.Test.Extensions
         public void Replace[REDACTED-kv_secret]FromConnectionString(string conn)
         {
             var result = conn.Mask[REDACTED-kv_secret]();
-            Assert.False(result.Contains("One@pass99"));
-            Assert.True(result.Contains("[REDACTED-kv_secret]=******"));
+            Assert.DoesNotContain("One@pass99", result);
+            Assert.Contains("[REDACTED-kv_secret]=******", result);
         }
     }
 }
