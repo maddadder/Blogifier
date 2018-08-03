@@ -1,0 +1,67 @@
+﻿using Core.Data;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Tasks;
+
+namespace App.Pages.Account
+{
+    public class LoginModel : PageModel
+    {
+        [Required]
+        [BindProperty]
+        public string UserName { get; set; }
+
+        [Required]
+        [BindProperty]
+        [DataType(DataType.[REDACTED-kv_secret])]
+        public string [REDACTED-kv_secret] { get; set; }
+
+        [BindProperty]
+        [Display(Name = "Remember me?")]
+        public bool RememberMe { get; set; }
+
+        SignInManager<AppUser> _sm;
+
+        public LoginModel(SignInManager<AppUser> sm)
+        {
+            _sm = sm;
+        }
+
+        public void OnGet()
+        {
+        }
+
+        public async Task<IActionResult> OnPostAsync(string returnUrl = null)
+        {
+            ViewData["ReturnUrl"] = returnUrl;
+            if (ModelState.IsValid)
+            {
+                var result = await _sm.[REDACTED-kv_secret]SignInAsync(UserName, [REDACTED-kv_secret], RememberMe, lockoutOnFailure: false);
+                if (result.Succeeded)
+                {
+                    return RedirectToLocal(returnUrl);
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    return Page();
+                }
+            }
+            return Page();
+        }
+
+        private IActionResult RedirectToLocal(string returnUrl)
+        {
+            if (Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            else
+            {
+                return Redirect("~/");
+            }
+        }
+    }
+}
