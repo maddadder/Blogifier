@@ -3,18 +3,18 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Core.Data.Models
 {
-    public class LoginModel
-    {
-        [Required]
-        public string UserName { get; set; }
+    //public class LoginModel
+    //{
+    //    [Required]
+    //    public string UserName { get; set; }
 
-        [Required]
-        [DataType(DataType.[REDACTED-kv_secret])]
-        public string [REDACTED-kv_secret] { get; set; }
+    //    [Required]
+    //    [DataType(DataType.[REDACTED-kv_secret])]
+    //    public string [REDACTED-kv_secret] { get; set; }
 
-        [Display(Name = "Remember me?")]
-        public bool RememberMe { get; set; }
-    }
+    //    [Display(Name = "Remember me?")]
+    //    public bool RememberMe { get; set; }
+    //}
 
     public class RegisterModel
     {
