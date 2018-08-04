@@ -25,8 +25,9 @@ namespace App.Pages.Admin.Settings
             _sm = sm;
         }
 
-        public void OnGet()
+        public async Task OnGet()
         {
+            Author = await _db.Authors.GetItem(a => a.AppUserName == User.Identity.Name);
             Change[REDACTED-kv_secret]Model = new Change[REDACTED-kv_secret]Model { UserName = User.Identity.Name };
         }
 
