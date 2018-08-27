@@ -27,10 +27,13 @@ namespace App.Pages.Admin.Settings
         public string [REDACTED-kv_secret] { get; set; }
 
         [Required]
-        [Compare("[REDACTED-kv_secret]")]
+        //[Compare("[REDACTED-kv_secret]")]
         [DataType(DataType.[REDACTED-kv_secret])]
         [BindProperty]
         public string Confirm[REDACTED-kv_secret] { get; set; }
+
+        [BindProperty]
+        public bool SetAsAdmin { get; set; }
 
         #endregion
 
@@ -69,7 +72,8 @@ namespace App.Pages.Admin.Settings
                 user = new Author
                 {
                     AppUserName = UserName,
-                    Email = Email
+                    Email = Email,
+                    IsAdmin = SetAsAdmin
                 };
 
                 await _db.Authors.Save(user);
