@@ -15,21 +15,25 @@ namespace App.Pages.Admin.Settings
         IDataService _db;
         UserManager<AppUser> _um;
         SignInManager<AppUser> _sm;
+        INotificationService _ns;
 
         [BindProperty]
         public Change[REDACTED-kv_secret]Model Change[REDACTED-kv_secret]Model { get; set; }
 
-        public [REDACTED-kv_secret]Model(IDataService db, UserManager<AppUser> um, SignInManager<AppUser> sm)
+        public [REDACTED-kv_secret]Model(IDataService db, UserManager<AppUser> um, SignInManager<AppUser> sm, INotificationService ns)
         {
             _db = db;
             _um = um;
             _sm = sm;
+            _ns = ns;
         }
 
         public async Task OnGetAsync()
         {
             var author = await _db.Authors.GetItem(a => a.AppUserName == User.Identity.Name);
             IsAdmin = author.IsAdmin;
+
+            Notifications = await _ns.GetNotifications(author.Id);
 
             Change[REDACTED-kv_secret]Model = new Change[REDACTED-kv_secret]Model { UserName = User.Identity.Name };
         }
