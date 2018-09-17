@@ -138,6 +138,24 @@ namespace Core.Migrations
                     b.ToTable("BlogPosts");
                 });
 
+            modelBuilder.Entity("Core.Data.HtmlWidget", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Author");
+
+                    b.Property<string>("Content");
+
+                    b.Property<string>("Name");
+
+                    b.Property<string>("Theme");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HtmlWidtes");
+                });
+
             modelBuilder.Entity("Core.Data.Notification", b =>
                 {
                     b.Property<int>("Id")
