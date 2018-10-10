@@ -45,9 +45,16 @@ namespace App
             
             services.AddDbContext<AppDbContext>(AppSettings.DbOptions, ServiceLifetime.Transient);
 
-            services.AddIdentity<AppUser, IdentityRole>()
-                .AddEntityFrameworkStores<AppDbContext>()
-                .AddDefaultTokenProviders();
+            services.AddIdentity<AppUser, IdentityRole>(options => {
+                options.[REDACTED-kv_secret].RequireDigit = false;
+                options.[REDACTED-kv_secret].RequiredLength = 6;
+                options.[REDACTED-kv_secret].RequireNonAlphanumeric = false;
+                options.[REDACTED-kv_secret].RequireUppercase = false;
+                options.[REDACTED-kv_secret].RequireLowercase = false;
+                options.User.AllowedUserNameCharacters = null;
+            })
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddDefaultTokenProviders();
 
             services.AddLogging(loggingBuilder =>
                 loggingBuilder.AddSerilog(dispose: true));
