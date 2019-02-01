@@ -19,6 +19,8 @@ namespace Core.Data.Models
         [Compare("[REDACTED-kv_secret]")]
         [DataType(DataType.[REDACTED-kv_secret])]
         public string Confirm[REDACTED-kv_secret] { get; set; }
+
+        public bool SetAsAdmin { get; set; }
     }
 
     public class Change[REDACTED-kv_secret]Model
