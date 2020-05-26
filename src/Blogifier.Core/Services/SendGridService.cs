@@ -18,8 +18,8 @@ namespace Blogifier.Core.Services
         {
             try
             {
-                var model = await _db.CustomFields.GetEmailModel();
-                var client = new SendGridClient(model.SendGridModel.[REDACTED-kv_secret]);
+                var model = await _db.CustomFields.GetSendGridModel();
+                var client = new SendGridClient(model.[REDACTED-kv_secret]);
 
                 var from = new EmailAddress(fromEmail, fromName);
 
