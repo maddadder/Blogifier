@@ -231,8 +231,6 @@ namespace Blogifier.Core.Data
 		public async Task<MailKitModel> GetMailKitModel()
 		{
 			var model = new MailKitModel();
-
-			model.EmailName = GetBlogValue(Constants.EmailMailKitName);
 			model.EmailAddress = GetBlogValue(Constants.EmailMailKitAddress);
 			model.EmailServer = GetBlogValue(Constants.EmailMailKitServer);
 			model.Email[REDACTED-kv_secret] = GetBlogValue(Constants.EmailMailKit[REDACTED-kv_secret]);
@@ -279,7 +277,6 @@ namespace Blogifier.Core.Data
 		{
 			try
 			{
-				await SaveBlogValue(Constants.EmailMailKitName, model.EmailName);
 				await SaveBlogValue(Constants.EmailMailKitAddress, model.EmailAddress);
 				await SaveBlogValue(Constants.EmailMailKitServer, model.EmailServer);
 				await SaveBlogValue(Constants.EmailMailKit[REDACTED-kv_secret], model.Email[REDACTED-kv_secret]);
