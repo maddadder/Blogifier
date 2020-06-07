@@ -33,6 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Blogifier.API\Blogifier.API.csproj" />
     <ProjectReference Include="..\Blogifier.Widgets\Blogifier.Widgets.csproj" />
   </ItemGroup>
 
