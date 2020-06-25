@@ -35,7 +35,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Blogifier.Core\Blogifier.Core.csproj" />
-    <ProjectReference Include="..\Blogifier.Models\Blogifier.Models.csproj" />
   </ItemGroup>
 
   <ItemGroup>
