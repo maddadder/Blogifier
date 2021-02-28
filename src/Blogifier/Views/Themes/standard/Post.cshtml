@@ -62,18 +62,33 @@
         </header>
 
         <section class="post-content post-container">
-            @Html.Raw(postModel.Post.Content)
+            @Html.Raw(post.Content)
         </section>
 
         <footer class="post-footer post-container">
-            <partial name="components/post/author.cshtml"/>
-            <partial name="components/post/comments.cshtml" />
+            <!--
+                TODO:
+                Custom fields:
+                - post author on or off (default)
+                - post comments on or off (default)
+            -->
+            <partial name="post/author.cshtml" />
+            <partial name="post/comments.cshtml" />
         </footer>
 
     </article>
 
-    <partial name="components/post/nav.cshtml" />
-    <partial name="components/post/related.cshtml" />
-    <partial name="components/post/share.cshtml" />
+
+    <!--
+        TODO:
+        Custom fields:
+        - post nav on or off (default)
+        - post related on (default) or off
+        - post share on (default) or off
+     -->
+
+    <partial name="post/nav.cshtml" />
+    <partial name="post/related.cshtml" />
+    <partial name="post/share.cshtml" />
 
 </main>
